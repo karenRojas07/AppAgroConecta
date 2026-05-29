@@ -6,9 +6,12 @@ dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 const parseBoolean = (value, defaultValue = false) => {
   if (typeof value === "undefined") return defaultValue;
   return String(value).toLowerCase() === "true";
+  
+
 };
 
 const env = {
+
   nodeEnv: process.env.NODE_ENV || "development",
   port: Number(process.env.PORT || 3000),
   dbHost: process.env.DB_HOST || "localhost",
