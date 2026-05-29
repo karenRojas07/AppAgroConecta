@@ -1,11 +1,5 @@
 /**
  * Service Worker — AgroConecta PWA
- *
- * Estrategias:
- *  - Assets estáticos (HTML, JS, CSS, imágenes): Cache First
- *  - Llamadas API GET: Network First con fallback a Cache
- *  - Llamadas API no-GET: solo red (las mutaciones offline se manejan en la app)
- *  - Background Sync: notifica a los clientes para procesar la syncQueue
  */
 
 const CACHE_NAME = "agroconecta-v1";

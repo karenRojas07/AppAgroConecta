@@ -9,12 +9,13 @@ const apiRoutes = require("./routes");
 const notFound = require("./middlewares/notFound");
 const errorHandler = require("./middlewares/errorHandler");
 
+const clientDistPath = path.resolve(__dirname, "..", "client", "dist");
 
 const app = express();
 
 // CORS debe ir antes de cualquier otro middleware
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: true,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -61,16 +62,21 @@ app.use(
     legacyHeaders: false,
   })
 );
-app.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true
-}));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan(env.nodeEnv === "development" ? "dev" : "combined"));
+app.use(express.static(clientDistPath));
 app.use(express.static(path.resolve(__dirname, "..", "public")));
 
 app.use("/api/v1", apiRoutes);
+
+app.use((req, res, next) => {
+  if (req.method !== "GET") return next();
+  if (req.path.startsWith("/api/")) return next();
+  res.sendFile(path.join(clientDistPath, "index.html"), (err) => {
+    if (err) next();
+  });
+});
 
 app.use(notFound);
 app.use(errorHandler);
